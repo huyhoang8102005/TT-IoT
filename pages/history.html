@@ -1,0 +1,38 @@
+<div class="dashboard-wrapper">
+  <h1 class="dashboard-title">Lịch sử tưới cây</h1>
+
+  <div class="history-filters">
+    <select id="filterPlant">
+      <option value="">Tất cả cây</option>
+    </select>
+
+    <input type="date" id="filterDate" />
+
+    <select id="sortBy">
+      <option value="date_desc">Ngày mới nhất</option>
+      <option value="date_asc">Ngày cũ nhất</option>
+      <option value="plant_asc">Tên cây A → Z</option>
+      <option value="plant_desc">Tên cây Z → A</option>
+    </select>
+
+    <button id="applyFilter" class="filter-btn">Lọc</button>
+  </div>
+
+  <div class="table-box full-width table-history">
+    <h3 class="table-title">Lịch sử tưới</h3>
+
+    <table id="historyTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Tên cây</th>
+          <th>Thời gian</th>
+          <th>Loại</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>

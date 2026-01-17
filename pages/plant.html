@@ -1,0 +1,108 @@
+<div class="dashboard-wrapper">
+  <div class="plant-header" onclick="loadPage('plants')">
+    <div class="plant-header-top">
+      <img class="icon" src="../icons/back.svg" alt="icon" />
+      <p>Quay về</p>
+    </div>
+    <h1 id="plantTitle">Đang tải...</h1>
+  </div>
+
+  <div class="top-row">
+    <div class="mini-card">
+      <div class="mini-card-row">
+        <img src="../imgs/11331784.png" class="mini-icon" alt="Threshold" />
+        <span class="mini-value" id="thresholdValue">50%</span>
+      </div>
+      <div class="mini-label">Ngưỡng tưới</div>
+    </div>
+
+    <div class="mini-card">
+      <div class="mini-card-row">
+        <img src="../imgs/11298794.png" class="mini-icon" alt="Soil" />
+        <span class="mini-value" id="soilValue">-- %</span>
+      </div>
+      <div class="mini-label">Soil Humidity</div>
+    </div>
+
+    <div class="mini-card">
+      <div class="mini-card-row">
+        <img src="../imgs/anh sang.png" class="mini-icon" alt="Light" />
+        <span class="mini-value" id="lightValue">-- lux</span>
+      </div>
+      <div class="mini-label">Light Level</div>
+    </div>
+
+    <!-- Water Tank -->
+    <div class="water-tank-card">
+      <div class="wt-header">Water Tank</div>
+
+      <div class="wt-body">
+        <div class="wt-circle">
+          <svg
+            class="wt-progress"
+            width="100"
+            height="100"
+            viewBox="0 0 100 100"
+          >
+            <circle class="wt-bg" cx="50" cy="50" r="40" />
+            <circle
+              class="wt-fg"
+              cx="50"
+              cy="50"
+              r="40"
+              id="waterCircleProgress"
+            />
+          </svg>
+          <div class="wt-percent" id="waterPercent">--%</div>
+        </div>
+
+        <div class="wt-info">
+          <div>
+            <span>Remaining</span>
+            <strong id="waterRemain">-- ml</strong>
+          </div>
+          <div>
+            <span>Capacity</span>
+            <strong id="waterCapacity">-- ml</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block-row">
+    <div class="block-right">
+      <div class="block-right-auto-section">
+        <div class="auto-section">
+          <h3>Watering Plant</h3>
+          <div
+            class="toggle-switch"
+            id="waterToggle"
+            onclick="waterDetailPlant()"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block-row">
+    <div class="chart-box small-chart">
+      <h3 class="chart-title">Soil Moisture Trends</h3>
+      <canvas id="soilChart"></canvas>
+    </div>
+
+    <div class="chart-box small-chart">
+      <h3 class="chart-title">Light Intensity Trends</h3>
+      <canvas id="lightChart"></canvas>
+    </div>
+  </div>
+</div>
+<div id="notificationModal" class="modal-overlay">
+  <div class="modal-box" style="text-align: center">
+    <h2 id="notifyTitle">Thông báo</h2>
+    <p id="notifyMessage">...</p>
+    <div class="modal-footer">
+      <button class="btn-save" onclick="closeNotification()">Đóng</button>
+    </div>
+  </div>
+</div>

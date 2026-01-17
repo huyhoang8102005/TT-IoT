@@ -1,0 +1,56 @@
+<div id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <span class="header-title">Navbar</span>
+    <img
+      id="toggleIcon"
+      class="toggle-btn"
+      src="./icons/open.svg"
+      onclick="toggleSidebar()"
+    />
+  </div>
+
+  <div class="divider"></div>
+
+  <ul class="menu">
+    <li
+      id="nav-dashboard"
+      onclick="loadPage('dashboard'); setActive('dashboard')"
+    >
+      <div class="icon-box">
+        <img class="icon" src="./icons/dashboard.svg" />
+      </div>
+      <span class="text">Dashboard</span>
+    </li>
+
+    <li id="nav-plants" onclick="loadPage('plants'); setActive('plants')">
+      <div class="icon-box">
+        <img class="icon" src="./icons/sensor.svg" />
+      </div>
+      <span class="text">Plants</span>
+    </li>
+
+    <li id="nav-schedule" onclick="loadPage('schedule'); setActive('schedule')">
+      <div class="icon-box">
+        <img class="icon" src="./icons/schedule.svg" />
+      </div>
+      <span class="text">Schedules</span>
+    </li>
+
+    <li id="nav-history" onclick="loadPage('history'); setActive('history')">
+      <div class="icon-box">
+        <img class="icon" src="./icons/history.svg" />
+      </div>
+      <span class="text">History</span>
+    </li>
+
+    <li id="nav-settings">
+      <a href="./pages/chatbox.html">
+        <div class="icon-box">
+          <img class="icon" src="./icons/ai-platform-svgrepo-com.svg" />
+        </div>
+        <span class="text">AI</span>
+      </a>
+    </li>
+  </ul>
+</div>
+<script src="./js/navbar.js"></script>

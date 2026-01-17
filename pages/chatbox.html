@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Chatbox</title>
+    <link rel="stylesheet" href="../css/chatbox.css" />
+  </head>
+  <body>
+    <div class="chat-container">
+      <!-- HEADER -->
+      <div class="chat-header">
+        <button class="back-btn" onclick="goBack()">←</button>
+
+        <div class="header-text">
+          <div class="title">🤖 AI Assistant</div>
+          <div class="subtitle">Hỏi đáp thông minh • Thời gian thực</div>
+        </div>
+      </div>
+
+      <!-- CHAT BODY -->
+      <div id="chatMessages" class="chat-messages">
+        <div class="msg ai">
+          <span>👋 Xin chào! Bạn có thể hỏi tôi bất cứ điều gì.</span>
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div class="chat-input">
+        <input
+          id="userInput"
+          type="text"
+          placeholder="Nhập câu hỏi của bạn..."
+        />
+        <button onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+
+    <script src="../js/chatbox.js"></script>
+  </body>
+</html>

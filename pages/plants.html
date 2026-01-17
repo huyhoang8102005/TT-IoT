@@ -1,0 +1,102 @@
+<div class="plants-wrapper">
+  <div class="plants-header">
+    <h1>Plants</h1>
+    <button class="btn-add-plant" onclick="openAddPlantModal()">
+      Thêm cây
+    </button>
+  </div>
+
+  <div id="plantsList" class="plants-list"></div>
+</div>
+
+<div id="addPlantModal" class="modal-overlay">
+  <div class="modal-box">
+    <h2>Thêm Cây Mới</h2>
+    <label class="modal-label">Tên cây</label>
+    <input id="plantNameInput" type="text" placeholder="Nhập tên cây..." />
+    <div class="modal-footer">
+      <button class="btn-close" onclick="closeAddPlantModal()">Hủy</button>
+      <button class="btn-save" onclick="savePlant()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div id="editPlantModal" class="modal-overlay">
+  <div class="modal-box">
+    <h2>Đổi Tên Cây</h2>
+    <label class="modal-label">Tên mới</label>
+    <input id="editNameInput" type="text" placeholder="Nhập tên mới..." />
+
+    <div class="modal-footer">
+      <button class="btn-close" onclick="closeEditPlantModal()">Hủy</button>
+      <button class="btn-save" onclick="saveEditPlant()">Cập nhật</button>
+    </div>
+  </div>
+</div>
+
+<div id="waterConfirmModal" class="modal-overlay">
+  <div class="modal-box">
+    <h2>Xác nhận tưới cây</h2>
+    <p
+      id="waterConfirmText"
+      style="margin: 22px 0; font-size: 18px; color: var(--color-text)"
+    >
+      Bạn có chắc muốn tưới ngay cây này?
+    </p>
+    <div class="modal-footer">
+      <button class="btn-close" onclick="closeWaterModal()">Hủy</button>
+      <button class="btn-save" onclick="confirmWaterPlant()">Tưới ngay</button>
+    </div>
+  </div>
+</div>
+
+<div id="waterDoneOverlay" class="modal-overlay">
+  <div class="modal-box" style="text-align: center">
+    <h2 style="color: var(--color-primary)">ĐÃ TƯỚI CÂY</h2>
+    <p id="waterDoneText" style="margin: 10px 0; font-size: 16px"></p>
+  </div>
+</div>
+
+<div id="notificationModal" class="modal-overlay">
+  <div class="modal-box" style="text-align: center">
+    <h2
+      id="notifyTitle"
+      style="color: var(--color-primary); margin-bottom: 10px"
+    >
+      Thông báo
+    </h2>
+    <p
+      id="notifyMessage"
+      style="font-size: 16px; margin-bottom: 15px; color: var(--color-text)"
+    >
+      Nội dung thông báo...
+    </p>
+    <div class="modal-footer" style="text-align: center">
+      <button class="btn-save close-btn" onclick="closeNotification()">
+        Đóng
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="deleteConfirmModal" class="modal-overlay">
+  <div class="modal-box">
+    <h2 style="color: #dc2626">Xóa cây?</h2>
+    <p style="font-size: 16px; margin: 15px 0; color: var(--color-text)">
+      Bạn có chắc chắn muốn xóa cây này không? <br />
+      Hành động này không thể hoàn tác.
+    </p>
+    <div class="modal-footer">
+      <button class="btn-close close-btn" onclick="closeDeleteModal()">
+        Hủy
+      </button>
+      <button
+        class="btn-save"
+        onclick="confirmDeletePlant()"
+        style="background-color: #dc2626"
+      >
+        Xóa luôn
+      </button>
+    </div>
+  </div>
+</div>

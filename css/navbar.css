@@ -1,0 +1,208 @@
+/* ============================= */
+/* NAVBAR & SIDEBAR CORE         */
+/* ============================= */
+#navbar {
+  margin-top: 10px;
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+  padding: 20px 0;  
+  border-radius: 22px;
+  border: 1px solid var(--sidebar-border); 
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  
+  position: fixed; 
+  top: 80px;  
+  left: 10px;
+  height: calc(100vh - 90px); 
+  z-index: 40;
+
+  width: 85px; 
+  margin: 0;
+  overflow-y: auto; 
+  overflow-x: hidden;
+
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Khi có class .expanded thì mở rộng ra */
+.sidebar.expanded {
+  width: 240px;
+}
+
+/* ============================= */
+/* HEADER + TOGGLE BUTTON        */
+/* ============================= */
+.sidebar-header {
+  width: 100%;
+  height: 48px;
+  position: relative;
+  padding-left: 16px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-shrink: 0; /* Giữ header không bị co lại */
+}
+
+.header-title {
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-heading);
+  
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+  
+  /* Transition cho chữ tiêu đề */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar.expanded .header-title {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition-delay: 0.1s; /* Chờ sidebar mở hé rồi mới hiện chữ */
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.4s ease;
+}
+
+/* Khi đóng sidebar, nút toggle ra giữa */
+.sidebar:not(.expanded) .toggle-btn {
+  right: 50%;
+  transform: translate(50%, -50%);
+}
+
+/* ============================= */
+/* DIVIDER         */
+/* ============================= */
+.divider {
+  width: 70%;
+  margin: 0 auto 25px auto; 
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  height: 1px;
+}
+
+/* ============================= */
+/* MENU LIST                     */
+/* ============================= */
+.menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; 
+  padding-bottom: 24px;
+}
+
+.menu li {
+  position: relative;
+  height: 48px;
+  padding-left: 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+/* ============================= */
+/* ICON BOX    */
+/* ============================= */
+.icon-box {
+  width: 42px;
+  height: 42px;
+  
+  background: var(--icon-bg); 
+  border: 1px solid #cbd5e1;
+  color: var(--icon-color);
+  
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  transition: all 0.3s ease; 
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  transition: all 0.3s ease;
+}
+
+/* --- HIỆU ỨNG HOVER --- */
+.sidebar li:hover .icon-box,
+.sidebar li.active .icon-box {
+  background: var(--bg-card);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ============================= */
+/* TEXT MENU                     */
+/* ============================= */
+.text {
+  position: absolute;
+  left: 78px; /* Cách lề trái để không đè lên icon */
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: var(--sidebar-text);
+  font-weight: 500;
+
+  opacity: 0;
+  pointer-events: none;
+  
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar.expanded .text {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+  transition-delay: 0.15s;
+}
+
+/* Hiệu ứng màu chữ khi hover */
+.sidebar li:hover .text,
+.sidebar li.active .text {
+  color: var(--sidebar-text-active);
+  font-weight: 600;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none; 
+  color: inherit;        
+}
+
+
+.sidebar li.active .icon-box {
+  background: var(--bg-card);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.sidebar li.active .text {
+  color: var(--sidebar-text-active);
+  font-weight: 700;
+}

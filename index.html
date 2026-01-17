@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart Plant Care</title>
+    <script src="./js/theme_init.js"></script>
+    <link rel="stylesheet" href="./css/common.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="./css/navbar.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+    <link rel="stylesheet" href="./css/plants.css" />
+    <link rel="stylesheet" href="./css/plant.css" />
+    <link rel="stylesheet" href="./css/history.css" />
+    <link rel="stylesheet" href="./css/schedule.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Loading  -->
+    <div id="loadingOverlay" class="hidden">
+      <div class="loading-box">
+        <img
+          id="loadingGif"
+          src="./imgs/mimi-worthge-dancing-flower.gif"
+          alt="loading..."
+        />
+        <p class="loading-text">Loading...</p>
+      </div>
+    </div>
+    <!-- ========== HEADER ========== -->
+    <header class="main-header">
+      <div class="header-left">
+        <img src="./imgs/logo.jpg" class="header-logo" />
+        <span class="company-name">Smart Plant Care</span>
+      </div>
+
+      <div class="header-right">
+        <!-- BELL -->
+        <div class="notify-wrapper" onclick="toggleNotifyDropdown()">
+          <i class="fa-solid fa-bell notify-icon"></i>
+          <span id="notifyBadge" class="notify-badge">0</span>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+
+        <button class="login-btn logout-btn" onclick="handleLogout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- DROPDOWN THÔNG BÁO -->
+    <div id="notifyDropdown" class="notify-dropdown">
+      <div class="notify-title">Thông báo hôm nay</div>
+      <div id="notifyList" class="notify-list"></div>
+    </div>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <div id="navbar"></div>
+
+      <!-- CONTENT sẽ thay đổi -->
+      <div id="content" class="content-area">
+        <!-- load page vào đây -->
+      </div>
+    </div>
+
+    <footer class="footer-section">
+      <div class="footer-container">
+        <!-- Cột 1: TÊN -->
+        <div class="footer-column">
+          <h4>Tên</h4>
+          <ul>
+            <li>Tống Hữu Huy Hoàng</li>
+            <li>Nguyễn Văn Huy</li>
+            <li>Trần Chấn Huy</li>
+          </ul>
+        </div>
+
+        <!-- Cột 2: MSSV -->
+        <div class="footer-column">
+          <h4>MSSV</h4>
+          <ul>
+            <li>23139014</li>
+            <li>23139015</li>
+            <li>23139016</li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Email -->
+        <div class="footer-column">
+          <h4>Email</h4>
+          <ul>
+            <li>23139014@student.hcmute.edu.vn</li>
+            <li>23139015@student.hcmute.edu.vn</li>
+            <li>23139016@student.hcmute.edu.vn</li>
+          </ul>
+        </div>
+
+        <!-- Cột 4: Subscribe -->
+        <div class="footer-column">
+          <h4>Subscribe</h4>
+          <div class="subscribe-box">
+            <input type="email" placeholder="Enter email address" />
+            <button>Subscribe</button>
+          </div>
+          <p class="sub-note">Get project updates in your mailbox</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 Smart Plant Care – Dashboard Project
+      </div>
+    </footer>
+    <!-- Load sidebar -->
+    <script>
+      fetch("navbar.html")
+        .then((res) => res.text())
+        .then((html) => {
+          document.getElementById("navbar").innerHTML = html;
+
+          // load navbar.js
+          const script = document.createElement("script");
+          script.src = "./js/navbar.js";
+          document.body.appendChild(script);
+        });
+    </script>
+    <script src="./js/theme.js"></script>
+    <!-- Router -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script src="./js/router.js"></script>
+    <script type="module" src="./firebase/auth.js"></script>
+    <script type="module" src="./js/header.js"></script>
+  </body>
+</html>

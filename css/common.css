@@ -1,0 +1,175 @@
+/* BASE RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-body);
+    overflow-x: hidden; 
+    overflow-y: auto;  
+}
+
+a {
+    margin: 0;
+    padding: 0;
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+  display: block; 
+  width: 100%;
+  margin-top: 70px; 
+  min-height: calc(100vh - 70px);
+}
+
+.main {
+    margin-left: 115px;
+    padding: 35px 30px;
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: auto; 
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logout {
+    background: #0b6b73;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+.content-area {
+  flex: 1;
+  padding: 30px 40px;
+  overflow: visible;
+  min-width: 0;  
+  width: 100%;
+}
+
+#loadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(255,255,255);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  transition: opacity 0.35s ease;
+}
+
+#loadingOverlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loadingGif {
+  width: 400px;     
+  height: auto;
+  image-rendering: auto;
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-primary);
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* =========================
+   NOTIFICATION STATUS COLOR
+========================= */
+
+/* Mặc định (success) */
+#notificationModal.success #notifyTitle {
+  color: var(--success); /* xanh */
+}
+
+/* ERROR */
+#notificationModal.error #notifyTitle {
+  color: var(--danger);  /* đỏ */
+}
+
+/* WARNING */
+#notificationModal.warning #notifyTitle {
+  color: var(--warning); /* vàng */
+}
+
+/* Button Đóng theo trạng thái */
+#notificationModal.error button,
+#notificationModal.error .btn-close {
+  background: var(--danger);
+  color: white;
+}
+
+#notificationModal.warning button,
+#notificationModal.warning .btn-close {
+  background: var(--warning);
+  color: white;
+}
+
+body:has(.sidebar.expanded) .main {
+    margin-left: 270px; 
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+
+.main, 
+.dashboard-wrapper, 
+.plants-wrapper,
+.schedule-wrapper,
+.container {
+    margin-left: 50px !important; 
+    
+    padding: 15px 10px; 
+    
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    width: auto; 
+    max-width: 100%;
+}
+
+/* KHI SIDEBAR MỞ RỘNG (EXPANDED) */
+body:has(.sidebar.expanded) .main,
+body:has(.sidebar.expanded) .dashboard-wrapper,
+body:has(.sidebar.expanded) .plants-wrapper,
+body:has(.sidebar.expanded) .schedule-wrapper,
+body:has(.sidebar.expanded) .container {
+    margin-left: 110px !important; 
+}

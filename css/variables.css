@@ -1,0 +1,75 @@
+/* ===========================
+   THEME: MODERN FRESH ECO (HARMONY MODE)
+=========================== */
+:root {
+  /* --- NỀN CHÍNH --- */
+  --bg-body: #f9fafb;          
+  --bg-header: #ffffff;
+  --bg-card: #ffffff;
+  
+  /* --- SIDEBAR (THAY ĐỔI LỚN: TỪ TỐI SANG SÁNG) --- */
+  --sidebar-bg: #ffffff;       
+  --sidebar-bg-light: #ecfdf5; 
+  --sidebar-text: #64748b;     
+  --sidebar-text-active: #059669; 
+  --sidebar-border: #e2e8f0;   
+
+  /* --- MÀU CHỦ ĐẠO  --- */
+  --color-primary: #10b981;   
+  --color-primary-light: #34d399;
+  --color-primary-soft: #ecfdf5; 
+
+  /* --- TEXT BODY --- */
+  --color-heading: #1e293b;   
+  --color-text: #475569;       
+  --color-text-light: #94a3b8;
+
+  /* --- BORDER & SHADOW  --- */
+  --border-soft: #f1f5f9;
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-soft: 0 2px 4px rgba(0,0,0,0.02);
+
+  /* --- TRẠNG THÁI --- */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+  --danger: #ef4444;
+
+  --switch-on: #10b981;
+  --switch-off: #e2e8f0;
+}
+
+/* --- DARK MODE (Deep Night Eco) --- */
+html.dark {
+ 
+  --bg-body: #0f172a;        
+  --bg-header: #1e293b;      
+  --bg-card: #1e293b;
+  
+  /* Sidebar Dark */
+  --sidebar-bg: #1e293b;
+  --sidebar-border: #334155;
+  --sidebar-text: #94a3b8;   
+  --sidebar-text-active: #34d399; 
+
+  /* Icon Box Dark (Đảo màu) */
+  --icon-bg: #334155;        
+  --icon-border: #475569;   
+  --icon-color: #cbd5e1;    
+
+  /* Màu chủ đạo */
+  --color-primary: #10b981;
+  --color-primary-light: #34d399;
+  --color-primary-soft: #132a25; 
+
+  /* Text & Border */
+  --color-heading: #f1f5f9; 
+  --color-text: #cbd5e1;     
+  --color-text-light: #fff;
+  --border-soft: #334155;   
+
+  /* Shadow & Status */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-soft: none;
+  --switch-off: #475569;
+}

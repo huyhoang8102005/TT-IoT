@@ -1,0 +1,111 @@
+/* ======================= FILTER BAR ======================= */
+.history-filters {
+  display: flex;
+  align-items: center;           /* canh giữa theo chiều dọc */
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.history-filters select,
+.history-filters input[type="date"] {
+  padding: 10px 16px;
+  height: 42px;
+  min-width: 160px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--color-text);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filter-btn {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-btn:hover {
+  opacity: 0.85;
+}
+
+/* ======================= TABLE STYLE ======================= */
+
+.table-history {
+  padding: 20px;
+  margin-top: 10px;
+}
+
+#historyTable th:nth-child(1) { width: 50px; }
+#historyTable th:nth-child(2) { width: 100px; }
+#historyTable th:nth-child(3) { width: 150px; }
+#historyTable th:nth-child(4) { width: 120px; text-align: center; }
+
+#historyTable td:nth-child(4) {
+  text-align: center;
+}
+
+/* Highlight mỗi dòng khi hover */
+#historyTable tbody tr:hover {
+  background: var(--color-primary-soft);
+  transition: 0.2s ease;
+}
+
+/* Style cho LOẠI tưới */
+.type-auto {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.type-manual {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+/* ======================= PAGINATION ======================= */
+.pagination {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  justify-content: center;    /* Cân giữa cho đẹp */
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: 0.15s ease;
+}
+
+.pagination button:hover {
+  background: var(--color-primary-soft);
+}
+
+.pagination button.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.history-filters select {
+  appearance: none;             
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%236b808c' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 12px) center;
+  background-size: 18px;
+
+  padding-right: 38px !important;  
+}

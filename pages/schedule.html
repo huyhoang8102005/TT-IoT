@@ -1,0 +1,36 @@
+<div class="dashboard-wrapper">
+  <h1 class="dashboard-title">Watering Schedule</h1>
+
+  <div id="scheduleList" class="schedule-list"></div>
+
+  <div class="pagination" id="schedulePagination"></div>
+</div>
+<!-- AI Suggest Modal -->
+<div id="aiModal" class="ai-modal">
+  <div class="modal-content">
+    <h3 id="aiModalTitle">AI Gợi ý</h3>
+    <p id="aiModalText">...</p>
+    <div class="modal-actions">
+      <button onclick="closeAIModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+<div id="notificationModal" class="modal-overlay">
+  <div class="modal-box" style="text-align: center">
+    <h2
+      id="notifyTitle"
+      style="color: var(--color-primary); margin-bottom: 10px"
+    >
+      Thông báo
+    </h2>
+    <p
+      id="notifyMessage"
+      style="font-size: 16px; margin-bottom: 20px; color: var(--color-text)"
+    >
+      Nội dung thông báo...
+    </p>
+    <div class="modal-footer" style="text-align: center">
+      <button class="btn-save" onclick="closeNotification()">Đóng</button>
+    </div>
+  </div>
+</div>
